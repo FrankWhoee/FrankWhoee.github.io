@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en" class="sr">
     <head>
         <!-- Required meta tags -->
@@ -32,6 +33,7 @@
             integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
             crossorigin="anonymous"
         />
+        <link href="../css/gracie.css" rel="stylesheet" />
         <style>
             @font-face {
                 font-family: Ariata;
@@ -39,77 +41,69 @@
             }
 
             body {
-                overflow: overlay;
                 font-family: "Times New Roman", Times, serif;
+            }
+
+            html {
+                -webkit-text-size-adjust: 100%;
+                text-size-adjust: 100%;
+                overflow-x: hidden;
+            }
+
+            .essay-body {
+                color: white;
+                padding: 4rem;
+            }
+
+            .essay-body h1,
+            .essay-body h2,
+            .essay-body h3,
+            .essay-body h4,
+            .essay-body h5,
+            .essay-body h6 {
+                margin-bottom: 0.75rem;
+                margin-top: 3rem;
+            }
+
+            .essay-body p {
+                font-size: 1.3rem;
+                line-height: 1.6;
+            }
+
+            @media (max-width: 768px) {
+                .essay-body {
+                    padding: 2rem 1.25rem 3rem;
+                }
+
+                .essay-body p {
+                    font-size: 1.15rem;
+                }
             }
         </style>
         <title>What Beauty Feels Like</title>
         <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
     </head>
-    <body style="background: rgb(25, 25, 25); height: 100%; overflow-x: hidden">
-        <div
-            style='
-                width: 100vw;
-                height: 100vh;
-                position: relative;
-                background-image: url("../gracieAssets/graciesharptrimmed.gif");
-                background-size: cover;
-                background-position: center;
-                background-repeat: no-repeat;
-            ''
-            id="gracie"
-        ></div>
-
-        <div
-            style="
-                position: relative;
-                top: -56vh;
-                width: 100vw;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                text-align: center;
-                gap: 16px;
-            "
-            id="gracie-overlay"
-        >
-            <h2
-                id="title"
-                style="
-                    color: white;
-                    margin: 0;
-                    font-family: Ariata;
-                    stroke: none;
-                    font-size: 5rem;
-                    letter-spacing: 0.5rem;
-                "
+    <body style="background: rgb(25, 25, 25)">
+        <section class="gracie-hero">
+            <video
+                class="gracie-video"
+                autoplay muted loop playsinline
+                poster="../gracieAssets/gracie-poster.jpg"
             >
-                WHAT BEAUTY FEELS LIKE
-            </h2>
-        </div>
-
-        <div class="container" style="color: white; padding: 4rem;">
-            <style scoped>
-                h1,
-                h2,
-                h3,
-                h4,
-                h5,
-                h6 {
-                    margin-bottom: 0.75rem;
-                    margin-top: 3rem;
-                }
-
-                p {
-                    font-size: 1.3rem;
-                }
-            </style>
-            <div id="content">
-
+                <source src="../gracieAssets/gracie.webm" type='video/webm; codecs="vp09.00.40.08"' />
+                <source src="../gracieAssets/gracie.mp4" type='video/mp4; codecs="hvc1"' />
+            </video>
+            <div class="gracie-drift" id="gracie"></div>
+            <div class="gracie-overlay">
+                <h2 id="title" class="gracie-title">WHAT BEAUTY FEELS LIKE</h2>
             </div>
+        </section>
+
+        <div class="container essay-body">
+            <div id="content"></div>
         </div>
 
+        <script src="../js/drift.js"></script>
         <script>
             const doc = `# What Beauty Feels Like
 
@@ -133,199 +127,9 @@ The beauty of nature also feels like belonging, a sense of comfort in the world.
 
             document.getElementById("content").innerHTML = marked.parse(doc);
 
-            const invisibleChar = "&nbsp;";
-            const container = document.getElementById("gracie");
-
-            title = document.getElementById("title").getBoundingClientRect();
-            tobj = {
-                el: title,
-                width: title.width,
-                height: title.height,
-                top: title.top,
-                left: title.left,
-            };
-
-            paragraphs = [];
-
-            function shuffle(array) {
-                for (let i = array.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [array[i], array[j]] = [array[j], array[i]];
-                }
-                return array;
-            }
-
-            function getUnrenderedSize(element, parent = document.body) {
-                const clone = element.cloneNode(true);
-
-                // Keep it in layout flow for measurement, but invisible to the user
-                clone.style.position = "absolute";
-                clone.style.visibility = "hidden";
-                clone.style.display = "block"; // Overrides display: none if present
-                clone.style.pointerEvents = "none";
-
-                parent.appendChild(clone);
-                const width = clone.getBoundingClientRect().width;
-                const height = clone.getBoundingClientRect().height;
-                parent.removeChild(clone);
-
-                return [width, height];
-            }
-
-            function overlapping(top, left, width, height) {
-                const padding = 2;
-
-                objs = [...paragraphs, tobj];
-
-                for (let i = 0; i < objs.length; i++) {
-                    const p = objs[i];
-
-                    const isOverlapping = !(
-                        left + width + padding < p.left || // New element is completely to the left
-                        left - padding > p.left + p.width || // New element is completely to the right
-                        top + height + padding < p.top || // New element is completely above
-                        top - padding > p.top + p.height // New element is completely below
-                    );
-
-                    if (isOverlapping) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-
-            function placeText(text) {
-                const paragraph = document.createElement("p");
-
-                // for (var i = 0; i < 1; i++) {
-                //   paragraph.innerHTML += text + "<br>"
-                // }
-                paragraph.innerHTML = text;
-                paragraph.dataset.fulltext = text;
-                paragraph.dataset.tick = 0;
-
-                paragraph.style.width = "fit-content";
-                paragraph.style.fontSize = "1.5rem";
-
-                const [width, height] = getUnrenderedSize(paragraph);
-
-                const maxLeft = container.clientWidth - width;
-                const maxTop = container.clientHeight - height;
-
-                // console.log(`w: ${width} h: ${height} chars: ${text.length}`)
-
-                paragraph.innerHTML = "";
-
-                var randomLeft = Math.floor(Math.random() * maxLeft);
-                var randomTop = Math.floor(Math.random() * maxTop);
-                while (overlapping(randomTop, randomLeft, width, height)) {
-                    randomLeft = Math.floor(Math.random() * maxLeft);
-                    randomTop = Math.floor(Math.random() * maxTop);
-                }
-
-                paragraph.style.position = "absolute";
-                paragraph.style.margin = "0";
-                paragraph.style.color = "rgba(255,255,255,0.8)";
-                paragraph.style.left = `${randomLeft}px`;
-                paragraph.style.top = `${randomTop}px`;
-
-                container.appendChild(paragraph);
-                paragraphs.push({
-                    el: paragraph,
-                    width: width,
-                    height: height,
-                    left: randomLeft,
-                    top: randomTop,
-                });
-            }
-
-            text = [];
-
-            const linesplit = doc.split("\n");
-            var curr = "";
-            const endChars = ["\n", ".", "–", ":", "?", "!"];
-            for (var i = 0; i < linesplit.length; i++) {
-                spacesplit = linesplit[i].split(" ");
-                for (var j = 0; j < spacesplit.length; j++) {
-                    if (
-                        curr.length > 40 ||
-                        endChars.includes(curr.charAt(curr.length - 2))
-                    ) {
-                        text.push(curr);
-                        curr = "";
-                        continue;
-                    }
-                    curr += spacesplit[j] + " ";
-                }
-                if (curr !== "") {
-                    text.push(curr);
-                    curr = "";
-                }
-            }
-
-            shuffle(text);
-
-            var nextText = 0;
-
-            function tick() {
-                for (var i = paragraphs.length - 1; i >= 0; i--) {
-                    if (Math.random() < 0.1) {
-                        continue;
-                    }
-
-                    po = paragraphs[i];
-
-                    p = po.el;
-
-                    const fulltextlen = p.dataset.fulltext.length;
-
-                    const tickint = parseInt(p.dataset.tick);
-                    p.dataset.tick = tickint + 1;
-                    if (tickint <= fulltextlen) {
-                        p.innerHTML = p.dataset.fulltext.slice(0, tickint);
-                    } else if (tickint <= fulltextlen * 2) {
-                        const invisibleCount = tickint - fulltextlen;
-                        p.innerHTML =
-                            '<span style="color: transparent">' +
-                            p.dataset.fulltext.slice(0, invisibleCount) +
-                            "</span>" +
-                            p.dataset.fulltext.slice(
-                                invisibleCount,
-                                fulltextlen,
-                            );
-                        p.dataset.tick =
-                            tickint + Math.floor(Math.random() * 3);
-                    } else {
-                        p.remove();
-                        paragraphs.splice(i, 1);
-                        placeText(text[nextText]);
-                        nextText += 1;
-                        if (nextText >= text.length) {
-                            nextText = 0;
-                        }
-                    }
-                }
-            }
-
-            const sleep = (ms) =>
-                new Promise((resolve) => setTimeout(resolve, ms));
-
-            async function tickLoop() {
-                while (true) {
-                    tick();
-                    await sleep(100);
-                }
-            }
-
-            window.onload = async function () {
-                tickLoop();
-
-                for (var i = 0; i < 20; i++) {
-                    placeText(text[nextText]);
-                    nextText += 1;
-                    await sleep(Math.floor(Math.random() * 1000));
-                }
-            };
+            startDrift(document.getElementById("gracie"), doc, {
+                avoid: [document.getElementById("title")],
+            });
         </script>
         <script
             src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"

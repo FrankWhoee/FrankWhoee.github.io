@@ -6,23 +6,62 @@
 h1 {
     font-family: Ariata;
     stroke: none;
-    font-size: 7rem;
-    letter-spacing: 0.5rem;
+    font-size: clamp(3rem, 13vw, 7rem);
+    letter-spacing: clamp(0.2rem, 1vw, 0.5rem);
 }
 
 h2 {
     font-family: Ariata;
     stroke: none;
-    font-size: 5rem;
-    letter-spacing: 0.5rem;
+    font-size: clamp(2.5rem, 10vw, 5rem);
+    letter-spacing: clamp(0.2rem, 1vw, 0.5rem);
 }
 
 h3 {
     font-family: Ariata;
     stroke: none;
-    font-size: 3rem;
-    letter-spacing: 0.5rem;
+    font-size: clamp(2.25rem, 9vw, 3rem);
+    letter-spacing: clamp(0.2rem, 1vw, 0.5rem);
 }
+
+/* Stop iOS Safari from inflating text in landscape. */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* Clip sideways overflow. iOS Safari ignores overflow-x on body alone, and
+   "hidden" on both html and body would make body its own scroll container
+   (breaking the scroll-linked animations), so prefer "clip" (Safari 16+). */
+html {
+    overflow-x: hidden;
+}
+@supports (overflow-x: clip) {
+    html {
+        overflow-x: visible;
+    }
+    html,
+    body {
+        overflow-x: clip;
+    }
+}
+
+.hero-name {
+    height: 40vh;
+    padding: 1.5rem 0 0 3rem;
+}
+
+.hero-ball {
+    text-align: center;
+}
+
+.hero-ball-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+
 
 .textball-wrapper {
     height: 100vw;
@@ -95,7 +134,6 @@ h3 {
 }
 
 body {
-    overflow: overlay;
     font-family: "Times New Roman", Times, serif;
 }
 
@@ -104,15 +142,6 @@ body {
     margin: auto;
 }
 
-.windowVideo {
-    view-timeline: --subjectReveal block;
-    animation-timeline: --subjectReveal;
-
-    animation-name: appear;
-    animation-range: entry contain 50%;
-    animation-fill-mode: both;
-    animation-duration: 1ms; /* Firefox requires this to apply the animation */
-}
 
 @keyframes appear {
     from {
@@ -128,14 +157,6 @@ body {
     }
 }
 
-.smallBallAnimation {
-    view-timeline: --subjectReveal block;
-    animation-timeline: --subjectReveal;
-    animation-name: smallBallAppear;
-    animation-range: entry 0% contain 50%;
-    animation-fill-mode: both;
-    animation-duration: 1ms;
-}
 
 @keyframes smallBallAppear {
     from {
@@ -149,14 +170,6 @@ body {
     }
 }
 
-.toBlack {
-    view-timeline: --subjectReveal block;
-    animation-timeline: --subjectReveal;
-    animation-name: toBlackAnimation;
-    animation-range: contain;
-    animation-fill-mode: both;
-    animation-duration: 1ms;
-}
 
 @keyframes toBlackAnimation {
     from {
@@ -239,14 +252,6 @@ body {
 .company-details .date {
 }
 
-.toWhite {
-    view-timeline: --subjectReveal block;
-    animation-timeline: --subjectReveal;
-    animation-name: toWhiteAnimation;
-    animation-range: contain 0% contain 10%;
-    animation-fill-mode: both;
-    animation-duration: 1ms;
-}
 
 @keyframes toWhiteAnimation {
     from {
@@ -357,22 +362,173 @@ body {
     align-items: center;
 }
 
-.rounded-button {
-  /* Shape & Spacing */
-  padding: 12px 24px;
-  border-radius: 9999px; /* Creates a full pill shape; use 8px–12px for rounded corners */
-  border: none;
+/* Scroll-driven animations. Browsers without animation-timeline (Safari < 26,
+   Firefox without the flag, older iOS) get the static end state instead of a
+   one-shot 1ms animation. */
+.toBlack {
+    color: #fff;
+    background-color: #000;
+}
 
-  /* Colors & Typography */
-  background-color: white;
-  color: black;
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1;
-  text-decoration: none;
+.toWhite {
+    color: #000;
+    background-color: #fff;
+}
 
-  /* Interaction */
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+@supports (animation-timeline: view()) {
+    .windowVideo {
+        view-timeline: --subjectReveal block;
+        animation-timeline: --subjectReveal;
+
+        animation-name: appear;
+        animation-range: entry contain 50%;
+        animation-fill-mode: both;
+        animation-duration: 1ms; /* Firefox requires this to apply the animation */
+    }
+
+    .smallBallAnimation {
+        view-timeline: --subjectReveal block;
+        animation-timeline: --subjectReveal;
+        animation-name: smallBallAppear;
+        animation-range: entry 0% contain 50%;
+        animation-fill-mode: both;
+        animation-duration: 1ms;
+    }
+
+    .toBlack {
+        view-timeline: --subjectReveal block;
+        animation-timeline: --subjectReveal;
+        animation-name: toBlackAnimation;
+        animation-range: contain;
+        animation-fill-mode: both;
+        animation-duration: 1ms;
+    }
+
+    .toWhite {
+        view-timeline: --subjectReveal block;
+        animation-timeline: --subjectReveal;
+        animation-name: toWhiteAnimation;
+        animation-range: contain 0% contain 10%;
+        animation-fill-mode: both;
+        animation-duration: 1ms;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .windowVideo,
+    .smallBallAnimation {
+        animation: none !important;
+    }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 768px) {
+    /* The IDENTITY ball is 100vw tall; end the first screen at its middle so
+       only the top half shows on load. svh = the viewport with iOS Safari's
+       toolbars showing, so it holds on first paint. */
+    .hero-name {
+        height: calc(100vh - 50vw);
+        height: calc(100svh - 50vw);
+        padding: 1.25rem 0 0 1.25rem;
+    }
+
+    .container-custom {
+        padding: 16px;
+    }
+
+    .company-logo {
+        width: 84px;
+        margin-right: 16px;
+        padding: 6px;
+    }
+
+    .company-logo[style*="width: 100px"] {
+        width: 64px !important;
+    }
+
+    .left-column {
+        min-width: 0;
+    }
+
+    .learning-section-container {
+        max-height: none;
+        padding: 16px;
+    }
+
+    /* Four skinny portrait videos side by side are thumbnail-sized on a
+       phone, so make the opening collage a staggered 2x2. */
+    .collage-row > .col {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    .collage-row > .col:nth-child(even) {
+        margin-top: 25vw;
+    }
+
+    .collage-row video {
+        position: static !important;
+    }
+
+    .white-section {
+        height: auto !important;
+    }
+
+    .feature-stage {
+        height: auto !important;
+        padding: 12vh 0;
+    }
+
+    /* The desktop collage scatters oversized, overlapping videos. Keep that
+       feel on phones with smaller, hand-placed offsets that stay on screen. */
+    .passion-row {
+        padding-bottom: 10vw;
+    }
+
+    .passion-row > .col-3 {
+        flex: 0 0 50%;
+        max-width: 50%;
+        padding: 0;
+    }
+
+    .passion-row video {
+        display: block;
+        height: auto;
+        position: relative !important;
+    }
+
+    .passion-row > div:nth-of-type(1) video { /* fog */
+        width: 118%;
+        max-width: none;
+        left: 2vw !important;
+        top: 4vw !important;
+        z-index: 1 !important;
+    }
+
+    .passion-row > div:nth-of-type(2) video { /* drive */
+        width: 112%;
+        max-width: none;
+        left: -12vw !important;
+        top: 16vw !important;
+        z-index: 3 !important;
+    }
+
+    .passion-row > div:nth-of-type(3) video { /* wing */
+        width: 78%;
+        left: 8vw !important;
+        top: 8vw !important;
+        z-index: 2 !important;
+    }
+
+    .passion-row > div:nth-of-type(4) video { /* porter */
+        width: 86%;
+        left: -2vw !important;
+        top: 10vw !important;
+        z-index: 1 !important;
+    }
+
+    .passion-row > br {
+        display: none;
+    }
 }

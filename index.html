@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en" class="sr">
     <head>
         <!-- Required meta tags -->
@@ -33,33 +34,18 @@
             crossorigin="anonymous"
         />
         <link href="css/style.css" rel="stylesheet" />
+        <link href="css/gracie.css" rel="stylesheet" />
         <title>Frank Hui</title>
     </head>
-    <body style="background: white; height: 100%; overflow-x: hidden">
-        <div
-            style="
-                width: 100vw;
-                height: 100vh;
-                padding-left: 3rem;
-                padding-top: 1.5rem;
-            "
-        >
+    <body style="background: white">
+        <div class="hero-name">
             <h1 class="pcShow">FRANK<br />HUI</h1>
             <h3 class="mobileShow">FRANK<br />HUI</h3>
         </div>
-        <div
-            style="
-                text-align: center;
-                width: 100vw;
-                height: 100vh;
-                position: absolute;
-                top: 40vh;
-            "
-        >
-            <div style="">
+        <div class="hero-ball">
+            <div>
                 <svg
-                    width="100vw"
-                    height="100vw"
+                    class="hero-ball-svg"
                     viewBox="0 0 508 508"
                     version="1.1"
                     id="svg553"
@@ -189,59 +175,58 @@
                 <br /><br /><br /><br />
             </div>
         </div>
-        <div style="width: 100vw; height: 100vw"></div>
         <div class="container">
-            <div class="row">
+            <div class="row collage-row">
                 <div class="col">
                     <video
                         class="windowVideo"
-                        src="croppedVideos/airplane-sunset.webm"
                         width="100%"
-                        autoplay
-                        muted
-                        loop
-                    ></video>
+                        muted loop playsinline preload="none" data-lazy
+                    >
+                        <source src="croppedVideos/airplane-sunset.webm" type='video/webm; codecs="vp09.00.10.08"' />
+                        <source src="croppedVideos/airplane-sunset.mp4" type='video/mp4; codecs="hvc1"' />
+                    </video>
                 </div>
                 <div class="col">
                     <video
                         class="windowVideo"
                         style="position: relative; left: -30%; top: 30%"
-                        src="croppedVideos/skytrain.webm"
                         width="100%"
-                        autoplay
-                        muted
-                        loop
-                    ></video>
+                        muted loop playsinline preload="none" data-lazy
+                    >
+                        <source src="croppedVideos/skytrain.webm" type='video/webm; codecs="vp09.00.10.08"' />
+                        <source src="croppedVideos/skytrain.mp4" type='video/mp4; codecs="hvc1"' />
+                    </video>
                 </div>
                 <div class="col">
                     <video
                         class="windowVideo"
-                        src="croppedVideos/baybridge.webm"
                         style="position: relative; top: -10%"
                         width="100%"
-                        autoplay
-                        muted
-                        loop
-                    ></video>
+                        muted loop playsinline preload="none" data-lazy
+                    >
+                        <source src="croppedVideos/baybridge.webm" type='video/webm; codecs="vp09.02.10.10"' />
+                        <source src="croppedVideos/baybridge.mp4" type='video/mp4; codecs="hvc1"' />
+                    </video>
                 </div>
                 <div class="col">
                     <video
                         class="windowVideo"
-                        src="croppedVideos/sfstreet.webm"
                         style="position: relative; top: 50%"
                         width="100%"
-                        autoplay
-                        muted
-                        loop
-                    ></video>
+                        muted loop playsinline preload="none" data-lazy
+                    >
+                        <source src="croppedVideos/sfstreet.webm" type='video/webm; codecs="vp09.00.10.08"' />
+                        <source src="croppedVideos/sfstreet.mp4" type='video/mp4; codecs="hvc1"' />
+                    </video>
                 </div>
             </div>
         </div>
-        <div style="width: 100vw; height: 15vw"></div>
+        <div style="width: 100%; height: 15vw"></div>
         <div class="toBlack fontToWhite" style="width: 100vw">
             <img style="width: 100vw" src="Assets/ballWithShip.svg" />
 
-            <div style="width: 100vw; height: 10vh"></div>
+            <div style="width: 100%; height: 10vh"></div>
 
             <div class="container container-custom">
                 <!-- Tesla Entry -->
@@ -341,30 +326,29 @@
                 </div>
             </div>
         </div>
-        <div class="toWhite" style="width: 100vw; height: 200vh" ;>
+        <div class="toWhite white-section" style="width: 100%; height: 200vh">
             <div
-                class="contanier d-flex align-items-center justify-content-center"
-                style="width: 100vw; height: 125vh"
-                ;
+                class="d-flex align-items-center justify-content-center feature-stage"
+                style="width: 100%; height: 125vh"
             >
                 <div class="text-center">
                     <video
                         class="pcShow"
                         style="width: 30%"
-                        src="croppedVideos/goldengate.webm"
-                        muted
-                        autoplay
-                        loop
-                    ></video>
+                        muted loop playsinline preload="none" data-lazy
+                    >
+                        <source src="croppedVideos/goldengate.webm" type='video/webm; codecs="vp09.00.10.08"' />
+                        <source src="croppedVideos/goldengate.mp4" type='video/mp4; codecs="hvc1"' />
+                    </video>
                     <video
                         class="mobileShow"
                         style="width: 80%"
-                        src="croppedVideos/goldengate.webm"
-                        muted
-                        autoplay
-                        loop
-                    ></video>
-                    <div style="width: 100vw; height: 0.7rem"></div>
+                        muted loop playsinline preload="none" data-lazy
+                    >
+                        <source src="croppedVideos/goldengate.webm" type='video/webm; codecs="vp09.00.10.08"' />
+                        <source src="croppedVideos/goldengate.mp4" type='video/mp4; codecs="hvc1"' />
+                    </video>
+                    <div style="width: 100%; height: 0.7rem"></div>
                     <p>golden gate bridge, san francisco, 2024</p>
                 </div>
             </div>
@@ -436,7 +420,12 @@
         <div class="container">
             <div class="row">
                 <div class="col-sm-auto px-5 d-flex align-items-center">
-                    <video class="windowVideo" src="croppedVideos/downviewstreets.webm" muted autoplay loop style="max-height: 80vh;"/></video>
+                    <video class="windowVideo" style="max-height: 80vh;"
+                        muted loop playsinline preload="none" data-lazy
+                    >
+                        <source src="croppedVideos/downviewstreets.webm" type='video/webm; codecs="vp09.00.10.08"' />
+                        <source src="croppedVideos/downviewstreets.mp4" type='video/mp4; codecs="hvc1"' />
+                    </video>
                 </div>
                 <div class="col">
                     <div class="row text-center">
@@ -489,7 +478,7 @@
                         </div>
                     </div>
                     <div class="row pt-5">
-                        <div class="col-sm-auto text-center d-flex align-items-center">
+                        <div class="col-sm-auto text-center d-flex align-items-center justify-content-center">
                             <img src="Assets/trafficsim.png" style="width: 80px;">
                         </div>
                         <div class="col">
@@ -511,28 +500,27 @@
         </div>
 
         <div
-            class="contanier d-flex align-items-center justify-content-center"
-            style="width: 100vw; height: 125vh"
-            ;
+            class="d-flex align-items-center justify-content-center feature-stage"
+            style="width: 100%; height: 125vh"
         >
             <div class="text-center">
                 <video
                     class="pcShow windowVideo"
                     style="width: 20%"
-                    src="croppedVideos/trees.webm"
-                    muted
-                    autoplay
-                    loop
-                ></video>
+                    muted loop playsinline preload="none" data-lazy
+                >
+                    <source src="croppedVideos/trees.webm" type='video/webm; codecs="vp09.00.10.08"' />
+                    <source src="croppedVideos/trees.mp4" type='video/mp4; codecs="hvc1"' />
+                </video>
                 <video
                     class="mobileShow windowVideo"
                     style="width: 80%"
-                    src="croppedVideos/trees.webm"
-                    muted
-                    autoplay
-                    loop
-                ></video>
-                <div style="width: 100vw; height: 0.7rem"></div>
+                    muted loop playsinline preload="none" data-lazy
+                >
+                    <source src="croppedVideos/trees.webm" type='video/webm; codecs="vp09.00.10.08"' />
+                    <source src="croppedVideos/trees.mp4" type='video/mp4; codecs="hvc1"' />
+                </video>
+                <div style="width: 100%; height: 0.7rem"></div>
                 <p>pacific spirit forest, vancouver, 2024</p>
             </div>
         </div>
@@ -543,89 +531,75 @@
             <h3 class="mobileShow">PASSION</h3>
             <p>Art Portfolio under construction.</p>
             <div class="container mt-5">
-                <div class="row">
+                <div class="row passion-row">
                     <div class="col-3">
                         <video
                             class="windowVideo"
-                            src="croppedVideos/fog.webm"
                             width="600px"
-                            autoplay
-                            muted
-                            loop
-                        ></video>
+                            muted loop playsinline preload="none" data-lazy
+                        >
+                            <source src="croppedVideos/fog.webm" type='video/webm; codecs="vp09.00.10.08"' />
+                            <source src="croppedVideos/fog.mp4" type='video/mp4; codecs="hvc1"' />
+                        </video>
                     </div>
                     <div class="col-3">
                         <video
                             class="windowVideo"
                             style="position: relative; left: -30%; top: 80%;z-index: 9999;"
-                            src="croppedVideos/drive.webm"
                             width="500px"
-                            autoplay
-                            muted
-                            loop
-                        ></video>
+                            muted loop playsinline preload="none" data-lazy
+                        >
+                            <source src="croppedVideos/drive.webm" type='video/webm; codecs="vp09.00.10.08"' />
+                            <source src="croppedVideos/drive.mp4" type='video/mp4; codecs="hvc1"' />
+                        </video>
                     </div>
                     <br class="mobileShow">
                     <div class="col-3">
                         <video
                             class="windowVideo"
-                            src="croppedVideos/wing.webm"
                             style="position: relative; top: 40%"
                             width="300px"
-                            autoplay
-                            muted
-                            loop
-                        ></video>
+                            muted loop playsinline preload="none" data-lazy
+                        >
+                            <source src="croppedVideos/wing.webm" type='video/webm; codecs="vp09.00.10.08"' />
+                            <source src="croppedVideos/wing.mp4" type='video/mp4; codecs="hvc1"' />
+                        </video>
                     </div>
                     <div class="col-3">
                         <video
                             class="windowVideo"
-                            src="croppedVideos/porter.webm"
                             style="position: relative; top: -10%; left: -10%; z-index: -9999;"
                             width="100%"
-                            autoplay
-                            muted
-                            loop
-                        ></video>
+                            muted loop playsinline preload="none" data-lazy
+                        >
+                            <source src="croppedVideos/porter.webm" type='video/webm; codecs="vp09.00.10.08"' />
+                            <source src="croppedVideos/porter.mp4" type='video/mp4; codecs="hvc1"' />
+                        </video>
                     </div>
                 </div>
             </div>
         </div>
         <div style="height: 50vh;"></div>
 
-        <div
-            class="windowVideo"
-            style="
-            width: 100vw;
-            height: 120vh;
-            position: relative;
-            background-image: url('gracieAssets/graciesharptrimmed.gif');
-            background-size: cover;       
-          background-position: center;  
-          background-repeat: no-repeat;" id="gracie">
-        </div>
+        <section class="gracie-hero gracie-hero--tall windowVideo">
+            <video
+                class="gracie-video"
+                muted loop playsinline preload="none" data-lazy
+                poster="gracieAssets/gracie-poster.jpg"
+            >
+                <source src="gracieAssets/gracie.webm" type='video/webm; codecs="vp09.00.40.08"' />
+                <source src="gracieAssets/gracie.mp4" type='video/mp4; codecs="hvc1"' />
+            </video>
+            <div class="gracie-drift" id="gracie"></div>
+            <div class="gracie-overlay" id="gracie-overlay">
+                <h1 class="gracie-title" style="margin: 0">ESSAYS</h1>
+                <a href="./essays.html" class="rounded-button">Read</a>
+            </div>
+        </section>
 
-        <div
-          style="
-            position: relative;
-            top: -120vh;
-            width: 100vw;
-            height: 120vh;
-            display: flex;
-            flex-direction: column;  
-            justify-content: center;
-            align-items: center;     
-            text-align: center;
-            gap: 16px;               
-          "
-          id="gracie-overlay"
-        >
-          <h1 style="color: white; margin: 0;">ESSAYS</h1>
-          <a href="./essays.html" class="rounded-button">Read</a>
-        </div>
-
+        <script src="js/drift.js"></script>
         <script>
-        const doc = `# What Beauty Feels Like
+            const essayDoc = `# What Beauty Feels Like
 
 I am often taken aback by beauty in nature, staring at a really large cloud, a vast expanse of mountains, an endless stretch of sea. I can study a single rock jutting out of the ocean or some waves crashing against a beach for like, half an hour. Earlier this year, my girlfriend and I traveled to Yunnan in China, which is full of nature's beauty. Dali has the beautiful Erhai, a lake stretching over 40km long, with small villages like Wenbi Cun carved into its steep coasts on the east side and large sprawling tourist areas covering the flatter west side with cute cafes and ancient temples. Lijiang is adorned by the Yulong Snow Mountain, which means Jade Dragon. It is truly breathtaking, the peak of the mountain is so tall it catches the clouds—it looks like it is scratching a wound into the sky itself. It is not hard to imagine that a dragon of jade lives atop that mountain, or perhaps the mountain itself is the dragon, proud and majestic but formidable.
 
@@ -643,194 +617,16 @@ Appreciating beauty is to me useful in one way: it makes me feel alive.
 
 If we are the universe observing itself, then without us, the universe has no capacity to observe beauty. When my breath is taken away and I am filled with awe,  I know that I am alive.
 
-The beauty of nature also feels like belonging, a sense of comfort in the world.`
-          const invisibleChar = "&nbsp;"
-          const container = document.getElementById("gracie");
-
-          paragraphs = []
-
-          function shuffle(array) {
-            for (let i = array.length - 1; i > 0; i--) {
-              const j = Math.floor(Math.random() * (i + 1));
-              [array[i], array[j]] = [array[j], array[i]];
-            }
-            return array;
-          }
-
-          function getUnrenderedSize(element, parent = document.body) {
-            const clone = element.cloneNode(true);
-
-            // Keep it in layout flow for measurement, but invisible to the user
-            clone.style.position = 'absolute';
-            clone.style.visibility = 'hidden';
-            clone.style.display = 'block'; // Overrides display: none if present
-            clone.style.pointerEvents = 'none';
-
-            parent.appendChild(clone);
-            const width = clone.getBoundingClientRect().width;
-            const height = clone.getBoundingClientRect().height;
-            parent.removeChild(clone);
-
-            return [width, height];
-          }
-
-          function overlapping(top, left, width, height) {
-            const padding = 2;
-
-            for (let i = 0; i < paragraphs.length; i++) {
-              const p = paragraphs[i];
-
-              const isOverlapping = !(
-                left + width + padding < p.left ||   // New element is completely to the left
-                left - padding > p.left + p.width || // New element is completely to the right
-                top + height + padding < p.top ||    // New element is completely above
-                top - padding > p.top + p.height     // New element is completely below
-              );
-
-              if (isOverlapping) {
-                return true;
-              }
-            }
-            return false;
-          }
-
-          function placeText(text) {
-            const paragraph = document.createElement("p");
-
-
-            // for (var i = 0; i < 1; i++) {
-            //   paragraph.innerHTML += text + "<br>"
-            // }
-            paragraph.innerHTML = text
-            paragraph.dataset.fulltext = text
-            paragraph.dataset.tick = 0
-
-
-            paragraph.style.width = "fit-content"
-            paragraph.style.fontSize = "1.5rem"
-
-            const [width, height] = getUnrenderedSize(paragraph)
-
-            const maxLeft = container.clientWidth - width;
-            const maxTop = container.clientHeight - height;
-
-            // console.log(`w: ${width} h: ${height} chars: ${text.length}`)
-
-            paragraph.innerHTML = ""
-
-
-            var randomLeft = Math.floor(Math.random() * maxLeft);
-            var randomTop = Math.floor(Math.random() * maxTop);
-            while (overlapping(randomTop, randomLeft, width, height)) {
-              randomLeft = Math.floor(Math.random() * maxLeft);
-              randomTop = Math.floor(Math.random() * maxTop);
-            }
-
-            paragraph.style.position = "absolute"
-            paragraph.style.margin = "0"
-            paragraph.style.color = "rgba(255,255,255,0.8)"
-            paragraph.style.left = `${randomLeft}px`;
-            paragraph.style.top = `${randomTop}px`;
-
-
-            container.appendChild(paragraph);
-            paragraphs.push({
-              el: paragraph,
-              width: width,
-              height: height,
-              left: randomLeft,
-              top: randomTop
-              }
-            )
-          }
-
-
-          text = []
-
-          const linesplit = doc.split("\n")
-          var curr = ""
-          const endChars = [
-            "\n", ".", "–", ":", "?", "!"
-          ]
-          for (var i = 0; i < linesplit.length; i++) {
-            spacesplit = linesplit[i].split(" ")
-            for (var j = 0; j < spacesplit.length; j++) {
-              if (curr.length > 40 || endChars.includes(curr.charAt(curr.length - 2))) {
-                text.push(curr)
-                curr = ""
-                continue
-              }
-              curr += spacesplit[j] + " "
-            }
-            if (curr !== "") {
-              text.push(curr)
-              curr = ""
-            }
-          }
-
-          shuffle(text)
-
-          var nextText = 0
-
-          function tick() {
-            for (var i = paragraphs.length - 1; i >= 0 ; i--) {
-              if (Math.random() < 0.1) {
-                continue
-              }
-
-              po = paragraphs[i]
-
-              p = po.el
-
-              const fulltextlen = p.dataset.fulltext.length
-
-              const tickint = parseInt(p.dataset.tick)
-              p.dataset.tick = tickint + 1
-              if (tickint <= fulltextlen) {
-                p.innerHTML = p.dataset.fulltext.slice(0,tickint)
-              } else if (tickint <= fulltextlen * 2){
-                const invisibleCount = tickint - fulltextlen
-                p.innerHTML = '<span style="color: transparent">' + p.dataset.fulltext.slice(0,invisibleCount) + '</span>' + p.dataset.fulltext.slice(invisibleCount,fulltextlen)
-                p.dataset.tick = tickint + 3
-              } else {
-                p.remove()
-                paragraphs.splice(i,1)
-                placeText(text[nextText])
-                nextText += 1
-                if (nextText >= text.length) {
-                  nextText = 0
-                }
-
-              }
-
-            }
-          }
-
-          const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
-
-          async function tickLoop() {
-            while (true) {
-              tick()
-              await sleep(100)
-            }
-          }
-
-          window.onload = async function() {
-            tickLoop()
-
-            for (var i = 0; i < 20; i++) {
-              placeText(text[nextText])
-              nextText += 1
-              await sleep(Math.floor(Math.random() * 1000))
-            }
-          }
-
-
+The beauty of nature also feels like belonging, a sense of comfort in the world.`;
+            startDrift(document.getElementById("gracie"), essayDoc, {
+                avoid: [document.getElementById("gracie-overlay").firstElementChild,
+                        document.querySelector("#gracie-overlay .rounded-button")],
+            });
         </script>
 
         <div style="height: 50vh;"></div>
 
-        <div class="text-center" style="width:100vw;">
+        <div class="text-center" style="width:100%;">
             <h3>FRANK HUI</h3>
             <br><br><br><br><br><br>
             <img style="max-width: 50vw;" src="Assets/shipfloating.svg">
@@ -840,6 +636,7 @@ The beauty of nature also feels like belonging, a sense of comfort in the world.
             </div>
 
         </div>
+        <script src="js/videos.js"></script>
         <script
             src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
