@@ -454,13 +454,14 @@ body {
     }
 
     /* --travel: how far the track moves to centre the small circle. The
-       stage is 2x that plus a screen, so the track moves at half speed (or
+       stage is 5x that plus a screen, so the track moves at a fifth of the
+       scroll speed (or
        slower on phones, where the stretch is at least half a screen). */
     .identity-stage {
         --travel: max(0px, calc(102.5vw + 6rem - 50vh));
         --travel: max(0px, calc(102.5vw + 6rem - 50svh));
-        height: calc(100vh + max(2 * var(--travel), 50vh));
-        height: calc(100svh + max(2 * var(--travel), 50svh));
+        height: calc(100vh + max(5 * var(--travel), 50vh));
+        height: calc(100svh + max(5 * var(--travel), 50svh));
         view-timeline: --identity block;
     }
 
