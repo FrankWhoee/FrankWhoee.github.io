@@ -356,3 +356,23 @@ body {
     justify-content: center;
     align-items: center;
 }
+
+.rounded-button {
+  /* Shape & Spacing */
+  padding: 12px 24px;
+  border-radius: 9999px; /* Creates a full pill shape; use 8px–12px for rounded corners */
+  border: none;
+
+  /* Colors & Typography */
+  background-color: white;
+  color: black;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+
+  /* Interaction */
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
