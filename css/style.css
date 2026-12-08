@@ -453,7 +453,9 @@ body {
         animation-duration: 1ms;
     }
 
-    /* --travel: how far the track moves to centre the small circle. The
+    /* --travel: how far the track moves (js/identity.js measures it so the
+       paragraph ends fully on screen; this formula is the no-JS fallback,
+       which centres the small circle). The
        stage is 5x that plus a screen, so the track moves at a fifth of the
        scroll speed (or
        slower on phones, where the stretch is at least half a screen). */
@@ -471,7 +473,6 @@ body {
         top: 0;
         height: 100vh;
         height: 100svh;
-        overflow: hidden;
     }
 
     .identity-track {
@@ -483,7 +484,8 @@ body {
         animation-duration: 1ms;
     }
 
-    .identity-dot {
+    .identity-dot,
+    .identity-text {
         animation-name: identityDot;
         animation-timeline: --identity;
         animation-range: contain 45% contain 95%;
@@ -545,7 +547,8 @@ body {
     .smallBallAnimation,
     .stage-reveal,
     .identity-track,
-    .identity-dot {
+    .identity-dot,
+    .identity-text {
         animation: none !important;
     }
 
