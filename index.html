@@ -44,6 +44,9 @@
         </div>
         <div class="hero-ball">
             <div>
+                <div class="identity-stage">
+                <div class="identity-pin">
+                <div class="identity-track">
                 <svg
                     class="hero-ball-svg"
                     viewBox="0 0 508 508"
@@ -152,10 +155,10 @@
                         </g>
                     </g>
                 </svg>
-                <br /><br /><br /><br />
-                <span class="smallball smallBallAnimation"></span>
-                <br /><br /><br /><br />
-                <p class="px-3" style="text-align: justify;
+                <div class="identity-gap"></div>
+                <span class="smallball identity-dot"></span>
+                <div class="identity-gap"></div>
+                <p class="px-3 identity-text" style="text-align: justify;
                   margin: 0 auto;
                   max-width: 34em;">
                     I find no greater satisfaction than in the process of creation: <br>
@@ -172,6 +175,10 @@
                     <br class="mobileShow">
                     and the people that we have loved—and <b>find ourselves there.</b><br>
                 </p>
+                <div class="identity-gap"></div>
+                </div>
+                </div>
+                </div>
                 <br /><br /><br /><br />
             </div>
         </div>
@@ -224,7 +231,11 @@
         </div>
         <div style="width: 100%; height: 15vw"></div>
         <div class="toBlack fontToWhite" style="width: 100vw">
-            <img style="width: 100vw" src="Assets/ballWithShip.svg" />
+            <div class="feature-stage fade-black-stage">
+                <div class="stage-pin">
+                    <img style="width: 100vw" src="Assets/ballWithShip.svg" />
+                </div>
+            </div>
 
             <div style="width: 100%; height: 10vh"></div>
 
@@ -326,12 +337,10 @@
                 </div>
             </div>
         </div>
-        <div class="toWhite white-section" style="width: 100%; height: 200vh">
-            <div
-                class="d-flex align-items-center justify-content-center feature-stage"
-                style="width: 100%; height: 125vh"
-            >
-                <div class="text-center">
+        <div class="toWhite white-section" style="width: 100%; min-height: 200vh">
+            <div class="feature-stage feature-stage--long">
+                <div class="stage-pin">
+                <div class="text-center stage-reveal">
                     <video poster="croppedVideos/posters/goldengate.webp"
                         class="pcShow"
                         style="width: 30%"
@@ -350,6 +359,7 @@
                     </video>
                     <div style="width: 100%; height: 0.7rem"></div>
                     <p>golden gate bridge, san francisco, 2024</p>
+                </div>
                 </div>
             </div>
 
@@ -499,13 +509,11 @@
             </div>
         </div>
 
-        <div
-            class="d-flex align-items-center justify-content-center feature-stage"
-            style="width: 100%; height: 125vh"
-        >
-            <div class="text-center">
+        <div class="feature-stage">
+            <div class="stage-pin">
+            <div class="text-center stage-reveal">
                 <video poster="croppedVideos/posters/trees.webp"
-                    class="pcShow windowVideo"
+                    class="pcShow"
                     style="width: 20%"
                     muted loop playsinline preload="none" data-lazy
                 >
@@ -513,7 +521,7 @@
                     <source src="croppedVideos/trees.mp4" type='video/mp4; codecs="hvc1"' />
                 </video>
                 <video poster="croppedVideos/posters/trees.webp"
-                    class="mobileShow windowVideo"
+                    class="mobileShow"
                     style="width: 80%"
                     muted loop playsinline preload="none" data-lazy
                 >
@@ -522,6 +530,7 @@
                 </video>
                 <div style="width: 100%; height: 0.7rem"></div>
                 <p>pacific spirit forest, vancouver, 2024</p>
+            </div>
             </div>
         </div>
 
@@ -637,6 +646,7 @@ The beauty of nature also feels like belonging, a sense of comfort in the world.
 
         </div>
         <script src="js/videos.js"></script>
+        <script src="js/identity.js"></script>
         <script
             src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
