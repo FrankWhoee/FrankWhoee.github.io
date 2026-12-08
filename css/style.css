@@ -382,6 +382,26 @@ body {
     justify-content: center;
 }
 
+.feature-stage--long {
+    height: 260vh;
+    height: 260svh;
+}
+
+/* IDENTITY ball: held for one screen of scrolling. Centred when it fits;
+   on wide screens the ball is taller than the viewport, so it pins with its
+   bottom edge (where IDENTITY sits) on the bottom of the screen. */
+.identity-pin {
+    position: -webkit-sticky;
+    position: sticky;
+    top: min(calc((100vh - 100vw) / 2), calc(100vh - 100vw));
+    top: min(calc((100svh - 100vw) / 2), calc(100svh - 100vw));
+}
+
+.stage-hold {
+    height: 100vh;
+    height: 100svh;
+}
+
 /* Scroll-driven animations. Browsers without animation-timeline (Safari < 26,
    Firefox without the flag, older iOS) get the static end state instead of a
    one-shot 1ms animation. */
@@ -415,11 +435,18 @@ body {
         animation-duration: 1ms;
     }
 
+    /* The white-to-black fade runs while the ship image is pinned (first 60%
+       of the pin), so it can't flash past; then it holds black. */
+    .feature-stage.fade-black-stage {
+        view-timeline: --fadeBlack block;
+    }
+
     .toBlack {
-        view-timeline: --subjectReveal block;
-        animation-timeline: --subjectReveal;
+        timeline-scope: --fadeBlack;
+        animation-timeline: --fadeBlack;
         animation-name: toBlackAnimation;
-        animation-range: contain;
+        animation-timing-function: linear;
+        animation-range: contain 0% contain 60%;
         animation-fill-mode: both;
         animation-duration: 1ms;
     }
@@ -438,11 +465,18 @@ body {
         animation-duration: 1ms;
     }
 
+    .feature-stage--long .stage-reveal {
+        animation-range: contain 15% contain 60%;
+    }
+
+    /* Black-to-white runs on the golden gate stage's pin; the video reveals
+       over the middle of the pin, as the background turns white. */
     .toWhite {
-        view-timeline: --subjectReveal block;
-        animation-timeline: --subjectReveal;
+        timeline-scope: --stage;
+        animation-timeline: --stage;
         animation-name: toWhiteAnimation;
-        animation-range: contain 0% contain 10%;
+        animation-timing-function: linear;
+        animation-range: contain 0% contain 40%;
         animation-fill-mode: both;
         animation-duration: 1ms;
     }
@@ -513,6 +547,11 @@ body {
     .feature-stage {
         height: 180vh;
         height: 180svh;
+    }
+
+    .feature-stage--long {
+        height: 220vh;
+        height: 220svh;
     }
 
     /* The desktop collage scatters oversized, overlapping videos. Keep that
