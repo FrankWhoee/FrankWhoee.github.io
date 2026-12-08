@@ -362,6 +362,26 @@ body {
     align-items: center;
 }
 
+/* Pinned feature sections: the section is ~2 screens tall and its content
+   sticks to the viewport while you scroll through it, so a fast flick still
+   spends a moment on it and the reveal animation has room to play. */
+.feature-stage {
+    position: relative;
+    height: 220vh;
+    height: 220svh;
+}
+
+.stage-pin {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 /* Scroll-driven animations. Browsers without animation-timeline (Safari < 26,
    Firefox without the flag, older iOS) get the static end state instead of a
    one-shot 1ms animation. */
@@ -404,6 +424,20 @@ body {
         animation-duration: 1ms;
     }
 
+    /* Reveal while the section slides in and through the first part of the
+       pin, then hold the finished state for the rest of it. */
+    .feature-stage {
+        view-timeline: --stage block;
+    }
+
+    .stage-reveal {
+        animation-timeline: --stage;
+        animation-name: appear;
+        animation-range: entry 40% contain 40%;
+        animation-fill-mode: both;
+        animation-duration: 1ms;
+    }
+
     .toWhite {
         view-timeline: --subjectReveal block;
         animation-timeline: --subjectReveal;
@@ -417,7 +451,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
     .windowVideo,
-    .smallBallAnimation {
+    .smallBallAnimation,
+    .stage-reveal {
         animation: none !important;
     }
 }
@@ -476,8 +511,8 @@ body {
     }
 
     .feature-stage {
-        height: auto !important;
-        padding: 12vh 0;
+        height: 180vh;
+        height: 180svh;
     }
 
     /* The desktop collage scatters oversized, overlapping videos. Keep that
