@@ -1,7 +1,7 @@
 // Floating "typewriter" text that drifts over the gracie background video.
 // startDrift(container, markdownText, { avoid: [elements to keep text off] })
 (function () {
-    const MAX_ON_SCREEN = 20;
+    const MAX_ON_SCREEN = 15;
     const PLACE_ATTEMPTS = 40;
     const PADDING = 2;
 
