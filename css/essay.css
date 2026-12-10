@@ -104,6 +104,28 @@ body {
     margin-bottom: 0.5rem;
 }
 
+/* The Keep reading section under the signature (filled in by js/essay.js). */
+.keep-reading {
+    padding-top: 4rem;
+    padding-bottom: 30vh;
+}
+
+.keep-reading-label {
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.4rem;
+    font-size: 0.8rem;
+}
+
+/* Pictures on their own line (Markdown wraps them in a <p>): half the text
+   width, left-aligned with the text. Pictures in tables fill their cell
+   instead (below). */
+.essay-body p img {
+    display: block;
+    width: 50%;
+    height: auto;
+    margin: 2rem 0;
+}
+
 /* Photo tables: equal columns that fit the text width. */
 .essay-body table {
     width: 100%;

@@ -90,14 +90,14 @@
             <a class="back-button" href="../essays.html">← All Essays</a>
         </div>
 
-        <div class="container" style="padding-top: 4rem; padding-bottom: 30vh;">
-            <p style="color: rgba(255, 255, 255, 0.5); letter-spacing: 0.4rem; font-size: 0.8rem;">KEEP READING</p>
-            <div class="essay-card blur-in-small darken-on-scroll"
-                style="--cover: url('../essayAssets/what_beauty_feels_like_cover.JPG'); --darken: 0.4"
-            >
-                <h1 class="">What Beauty Feels Like</h1>
+        <!-- Keep reading: filled in by js/essay.js from window.essayNext, which
+             Paper writes from a "next: name" marker line. Hidden without one. -->
+        <div class="container keep-reading" id="keep-reading" hidden>
+            <p class="keep-reading-label">KEEP READING</p>
+            <div class="essay-card blur-in-small darken-on-scroll" style="--darken: 0.4">
+                <h1></h1>
                 <br>
-                <a class="rounded-button" href="../essays/what_beauty_feels_like.html">Read</a>
+                <a class="rounded-button" href="#">Read</a>
             </div>
         </div>
 

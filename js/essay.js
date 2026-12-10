@@ -23,6 +23,18 @@
         startDrift(document.getElementById("gracie"), doc, {
             avoid: [document.getElementById("title")],
         });
+        showNext(window.essayNext);
     };
+
+    // Keep reading card: {name, title, cover?} from a "next:" marker in Paper.
+    function showNext(next) {
+        const box = document.getElementById("keep-reading");
+        if (!box || !next || !next.name) return;
+        const card = box.querySelector(".essay-card");
+        card.querySelector("h1").textContent = next.title || next.name;
+        card.querySelector("a").href = next.name + ".html";
+        if (next.cover) card.style.setProperty("--cover", 'url("' + next.cover + '")');
+        box.hidden = false;
+    }
     document.head.appendChild(s);
 })();

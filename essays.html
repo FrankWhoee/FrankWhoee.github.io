@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="sr">
     <head>
         <!-- Required meta tags -->
@@ -88,11 +88,20 @@
         <section class="gracie-hero">
             <video
                 class="gracie-video"
-                autoplay muted loop playsinline
+                autoplay
+                muted
+                loop
+                playsinline
                 poster="gracieAssets/gracie-poster.jpg"
             >
-                <source src="gracieAssets/gracie.webm" type='video/webm; codecs="vp09.00.40.08"' />
-                <source src="gracieAssets/gracie.mp4" type='video/mp4; codecs="hvc1"' />
+                <source
+                    src="gracieAssets/gracie.webm"
+                    type='video/webm; codecs="vp09.00.40.08"'
+                />
+                <source
+                    src="gracieAssets/gracie.mp4"
+                    type='video/mp4; codecs="hvc1"'
+                />
             </video>
             <div class="gracie-drift" id="gracie"></div>
             <div class="gracie-overlay">
@@ -100,32 +109,75 @@
             </div>
         </section>
 
-        <div class="essay-container" style="background-image: url(essayAssets/what_beauty_feels_like_cover.JPG)">
+        <div
+            class="essay-container"
+            style="
+                background-image: url(essayAssets/what_beauty_feels_like_cover.JPG);
+            "
+        >
             <h1>What Beauty Feels Like</h1>
-            <p>An instruction manual on how to appreciate beauty when it doesn't come naturally.</p>
-            <br>
-            <a class="rounded-button" href="./essays/what_beauty_feels_like.html">Read</a>
+            <i>Dec 9, 2026</i>
+            <p>
+                An instruction manual on how to appreciate beauty when it
+                doesn't come naturally.
+            </p>
+            <br />
+            <a
+                class="rounded-button"
+                href="./essays/what_beauty_feels_like.html"
+                >Read</a
+            >
         </div>
 
-        <div class="essay-container" style="background-image: url(essayAssets/how_to_get_skinny.jpg)">
+        <div
+            class="essay-container"
+            style="background-image: url(essayAssets/how_to_get_skinny.jpg)"
+        >
             <h1>How to Get Skinny</h1>
+            <i>Dec 10, 2026</i>
             <p>My journey with fitness.</p>
-            <br>
-            <a class="rounded-button" href="./essays/how_to_get_skinny.html">Read</a>
+            <br />
+            <a class="rounded-button" href="./essays/how_to_get_skinny.html"
+                >Read</a
+            >
         </div>
 
-        <div class="essay-container" style="background-image: url(essayAssets/a_telescope_for_our_brains.jpg)">
+        <div
+            class="essay-container"
+            style="
+                background-image: url(essayAssets/a_telescope_for_our_brains.jpg);
+            "
+        >
             <h1>A Telescope For Our Brains</h1>
             <p>A collection of mine and other's thoughts on AI.</p>
-            <br>
-            <a class="rounded-button disabled" aria-disabled="true" href="./essays/a_telescope_for_our_brains.html">Coming Soon</a>
+            <br />
+            <a
+                class="rounded-button disabled"
+                aria-disabled="true"
+                href="./essays/a_telescope_for_our_brains.html"
+                >Coming Soon</a
+            >
+        </div>
+
+        <div
+            class="essay-container"
+            style="background-image: url(essayAssets/places_of_going.JPG)"
+        >
+            <h1>Places of Going</h1>
+            <i>Nov 28, 2024</i>
+            <p>I give the concept of an airport a rating.</p>
+
+            <br />
+            <a class="rounded-button" href="./essays/places_of_going.html"
+                >Read</a
+            >
         </div>
 
         <script src="js/drift.js"></script>
         <script>
-        const doc = `# What Beauty Feels Like
+            const doc = `# What Beauty Feels Like
 
-I am obsessed by the beauty found in our nature. Some of my favourite ways to spend time include staring at a really large cloud, a vast expanse of mountains, or an endless stretch of sea. I can study a single rock jutting out of the ocean or some waves crashing against a beach for like, half an hour. Earlier this year, my girlfriend and I traveled to Yunnan, a Chinese province known for its natural beauty. Dali has the beautiful Erhai, a lake stretching over 40km long, with small villages like Wenbi Cun carved into its steep coasts on the east side and large sprawling tourist areas covering the flatter west side with cute cafes and ancient temples. Lijiang is adorned by the 玉龙 (Yulong) Snow Mountain, which means Jade Dragon. It is truly breathtaking, the peak of the mountain is so tall it catches the clouds, as if it had caught and snagged a piece of cloth from a goddess' dress. It is not hard to imagine that a dragon of jade lives atop that mountain, or perhaps the mountain itself is the dragon, majestic and formidable. 
+I am obsessed by the beauty found in our nature. Some of my favourite ways to spend time include staring at a really large cloud, a vast expanse of mountains, or an endless stretch of sea. I can study a single rock jutting out of the ocean or some waves crashing against a beach for like, half an hour. Earlier this year, my girlfriend and I traveled to Yunnan, a Chinese province known for its natural beauty. Dali has the beautiful Erhai, a lake stretching over 40km long, with small villages like Wenbi Cun carved into its steep coasts on the east side and large sprawling tourist areas covering the flatter west side with cute cafes and ancient temples. Lijiang is adorned by the 玉龙 (Yulong) Snow Mountain, which means Jade Dragon. It is truly breathtaking, the peak of the mountain is so tall it catches the clouds, as if it had caught and snagged a piece of cloth from a goddess' dress. It is not hard to imagine that a dragon of jade lives atop that mountain, or perhaps the mountain itself is the dragon, majestic and formidable.
 
 But it turns out, this is not how my girlfriend feels at all. Instead her thought when she sees this type of stuff is: "Now what?" This got me thinking: Indeed, now what? When you are confronted by something beautiful, what *are* you supposed to do? What is it that *I* do in that situation? It comes to me so naturally it never occured to me that another person may not understand. So this is an instruction manual on how to enjoy beauty in general, not just nature.
 
