@@ -143,34 +143,6 @@ body {
 }
 
 
-@keyframes appear {
-    from {
-        opacity: 0.5;
-        filter: blur(1rem);
-        transform: translateY(500px);
-    }
-
-    to {
-        opacity: 1;
-        filter: blur(0);
-        transform: translateY(0px);
-    }
-}
-
-
-@keyframes smallBallAppear {
-    from {
-        filter: blur(1.5rem);
-        transform: translateY(100px);
-    }
-
-    to {
-        opacity: blur(0);
-        transform: translateY(0px);
-    }
-}
-
-
 @keyframes toBlackAnimation {
     from {
         color: #000;
@@ -362,64 +334,6 @@ body {
     align-items: center;
 }
 
-/* Pinned feature sections: the section is ~2 screens tall and its content
-   sticks to the viewport while you scroll through it, so a fast flick still
-   spends a moment on it and the reveal animation has room to play. */
-.feature-stage {
-    position: relative;
-    height: 220vh;
-    height: 220svh;
-}
-
-.stage-pin {
-    position: -webkit-sticky;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100svh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.feature-stage--long {
-    height: 260vh;
-    height: 260svh;
-}
-
-/* IDENTITY ball -> small circle. The track is the ball (100vw tall), a 6rem
-   gap and the small circle (5vw). Where scroll-driven animations work, the
-   track drifts up at half the scroll speed until the small circle is centred,
-   so the hand-off is slow but never stops. Elsewhere it scrolls normally. */
-.identity-gap {
-    height: 6rem;
-}
-
-.identity-dot {
-    display: block;
-    margin: 0 auto;
-}
-
-@keyframes identityDrift {
-    to {
-        transform: translateY(calc(-1 * var(--travel)));
-    }
-}
-
-@keyframes identityDot {
-    from {
-        opacity: 0;
-        filter: blur(1.5rem);
-        transform: translateY(100px);
-    }
-
-    to {
-        opacity: 1;
-        filter: blur(0);
-        transform: translateY(0);
-    }
-}
-
 /* Scroll-driven animations. Browsers without animation-timeline (Safari < 26,
    Firefox without the flag, older iOS) get the static end state instead of a
    one-shot 1ms animation. */
@@ -434,66 +348,6 @@ body {
 }
 
 @supports (animation-timeline: view()) {
-    .windowVideo {
-        view-timeline: --subjectReveal block;
-        animation-timeline: --subjectReveal;
-
-        animation-name: appear;
-        animation-range: entry contain 50%;
-        animation-fill-mode: both;
-        animation-duration: 1ms; /* Firefox requires this to apply the animation */
-    }
-
-    .smallBallAnimation {
-        view-timeline: --subjectReveal block;
-        animation-timeline: --subjectReveal;
-        animation-name: smallBallAppear;
-        animation-range: entry 0% contain 50%;
-        animation-fill-mode: both;
-        animation-duration: 1ms;
-    }
-
-    /* --travel: how far the track moves (js/identity.js measures it so the
-       paragraph ends fully on screen; this formula is the no-JS fallback,
-       which centres the small circle). The
-       stage is 5x that plus a screen, so the track moves at a fifth of the
-       scroll speed (or
-       slower on phones, where the stretch is at least half a screen). */
-    .identity-stage {
-        --travel: max(0px, calc(102.5vw + 6rem - 50vh));
-        --travel: max(0px, calc(102.5vw + 6rem - 50svh));
-        height: calc(100vh + max(5 * var(--travel), 50vh));
-        height: calc(100svh + max(5 * var(--travel), 50svh));
-        view-timeline: --identity block;
-    }
-
-    .identity-pin {
-        position: -webkit-sticky;
-        position: sticky;
-        top: 0;
-        height: 100vh;
-        height: 100svh;
-    }
-
-    .identity-track {
-        animation-name: identityDrift;
-        animation-timeline: --identity;
-        animation-range: contain 0% contain 100%;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-duration: 1ms;
-    }
-
-    .identity-dot,
-    .identity-text {
-        animation-name: identityDot;
-        animation-timeline: --identity;
-        animation-range: contain 45% contain 95%;
-        animation-timing-function: ease-out;
-        animation-fill-mode: both;
-        animation-duration: 1ms;
-    }
-
     /* The white-to-black fade runs while the ship image is pinned (first 60%
        of the pin), so it can't flash past; then it holds black. */
     .feature-stage.fade-black-stage {
@@ -510,26 +364,8 @@ body {
         animation-duration: 1ms;
     }
 
-    /* Reveal while the section slides in and through the first part of the
-       pin, then hold the finished state for the rest of it. */
-    .feature-stage {
-        view-timeline: --stage block;
-    }
-
-    .stage-reveal {
-        animation-timeline: --stage;
-        animation-name: appear;
-        animation-range: entry 40% contain 40%;
-        animation-fill-mode: both;
-        animation-duration: 1ms;
-    }
-
-    .feature-stage--long .stage-reveal {
-        animation-range: contain 15% contain 60%;
-    }
-
-    /* Black-to-white runs on the golden gate stage's pin; the video reveals
-       over the middle of the pin, as the background turns white. */
+    /* Black-to-white runs on the golden gate stage's pin (--stage comes from
+       .feature-stage in effects.css). */
     .toWhite {
         timeline-scope: --stage;
         animation-timeline: --stage;
@@ -538,27 +374,6 @@ body {
         animation-range: contain 0% contain 40%;
         animation-fill-mode: both;
         animation-duration: 1ms;
-    }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .windowVideo,
-    .smallBallAnimation,
-    .stage-reveal,
-    .identity-track,
-    .identity-dot,
-    .identity-text {
-        animation: none !important;
-    }
-
-    .identity-stage {
-        height: auto !important;
-    }
-
-    .identity-pin {
-        position: static !important;
-        height: auto !important;
     }
 }
 
@@ -613,16 +428,6 @@ body {
 
     .white-section {
         height: auto !important;
-    }
-
-    .feature-stage {
-        height: 180vh;
-        height: 180svh;
-    }
-
-    .feature-stage--long {
-        height: 220vh;
-        height: 220svh;
     }
 
     /* The desktop collage scatters oversized, overlapping videos. Keep that

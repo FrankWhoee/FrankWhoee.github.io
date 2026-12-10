@@ -5,6 +5,19 @@
     src: url("../fonts/ariata.otf");
 }
 
+.ariata {
+  font-family: Ariata;  
+}
+
+h1.ariata,
+h2.ariata,
+h3.ariata,
+h4.ariata,
+h5.ariata,
+h6.ariata {
+    letter-spacing: 0.3rem;
+}
+
 html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -18,7 +31,12 @@ body {
 
 .essay-body {
     color: white;
-    padding: 4rem;
+}
+
+.essay-body.container {
+    padding-top: 4rem;
+    padding-left: 4rem;
+    padding-right: 4rem;
 }
 
 .essay-body h1,
@@ -67,6 +85,25 @@ body {
     margin-bottom: 0;
 }
 
+/* Cover-image card (e.g. "Keep reading"). Set the cover per card with an
+   inline --cover: url(...) (painted by .darken-on-scroll in effects.css).
+   Children stack top-down and keep their own width, so the Read button
+   stays pill-sized. */
+.essay-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 30vh;
+    height: 30svh;
+    padding: 1.5rem;
+    border-radius: 2rem;
+    color: white;
+}
+
+.essay-card h1 {
+    margin-bottom: 0.5rem;
+}
+
 /* Photo tables: equal columns that fit the text width. */
 .essay-body table {
     width: 100%;
@@ -103,4 +140,38 @@ body {
     .essay-body blockquote p {
         font-size: 1.25rem;
     }
+}
+
+.signature.container {
+    padding: 4rem;
+    flex-direction: column;
+}
+
+/* 10% of the column on desktop, but never smaller than 7.5rem (phones). */
+.signature svg {
+    width: max(7.5rem, 10%);
+    height: auto;
+}
+
+/* Hidden until js/signature.js adds .is-visible, then drawn once. */
+#signature {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+#signature.is-visible {
+    animation: strokeOffset 3s ease-in-out 0.3s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #signature {
+        stroke-dashoffset: 0;
+    }
+}
+@keyframes strokeOffset { to { stroke-dashoffset: 0; } }
+
+.signature .back-button {
+    color: white;
+    text-decoration: none;
+    margin-top: 2rem;
 }
