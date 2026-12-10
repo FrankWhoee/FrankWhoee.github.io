@@ -1,0 +1,106 @@
+/* Shared by essays/*.html (the gracie hero itself lives in gracie.css). */
+
+@font-face {
+    font-family: Ariata;
+    src: url("../fonts/ariata.otf");
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: "Times New Roman", Times, serif;
+    background: rgb(25, 25, 25);
+}
+
+.essay-body {
+    color: white;
+    padding: 4rem;
+}
+
+.essay-body h1,
+.essay-body h2,
+.essay-body h3,
+.essay-body h4,
+.essay-body h5,
+.essay-body h6 {
+    margin-bottom: 0.75rem;
+    margin-top: 3rem;
+}
+
+.essay-body p,
+.essay-body li {
+    font-size: 1.3rem;
+    line-height: 1.6;
+}
+
+.essay-body li {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.essay-body a,
+.essay-body a:visited,
+.essay-body a:hover {
+    color: dodgerblue;
+    text-decoration: none;
+}
+
+/* Pull quotes: a thin grey rule, set in from the text. */
+.essay-body blockquote {
+    margin: 2rem 0;
+    padding: 1rem 1.5rem;
+    border-left: 3px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.75);
+    font-style: italic;
+}
+
+.essay-body blockquote p {
+    font-size: 1.45rem;
+}
+
+.essay-body blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+/* Photo tables: equal columns that fit the text width. */
+.essay-body table {
+    width: 100%;
+    table-layout: fixed;
+    margin: 2rem 0;
+}
+
+.essay-body td {
+    padding: 0 0.5rem;
+    text-align: center;
+    vertical-align: top;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.essay-body td img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 768px) {
+    .essay-body {
+        padding: 2rem 1.25rem 3rem;
+    }
+
+    .essay-body p {
+        font-size: 1.15rem;
+    }
+
+    .essay-body blockquote {
+        padding: 0.75rem 1rem;
+    }
+
+    .essay-body blockquote p {
+        font-size: 1.25rem;
+    }
+}
