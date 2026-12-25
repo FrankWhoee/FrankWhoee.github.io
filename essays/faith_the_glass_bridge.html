@@ -209,7 +209,7 @@ Take my hand.`;
             window.addEventListener("scroll", () => {
                 // console.log("Vertical scroll position:", window.scrollY);
                 const lenRestOfEssay = document.getElementById("essay-end").getBoundingClientRect().bottom - document.getElementById("dialog").getBoundingClientRect().bottom;
-                const height = document.getElementById("essay-container").clientHeight - lenRestOfEssay;
+                const height = document.getElementById("essay-container").clientHeight - lenRestOfEssay - 50;
                 const curr_height = window.scrollY - (1.25 * window.innerHeight);
 
                 const len_dialog = dialog.length;
