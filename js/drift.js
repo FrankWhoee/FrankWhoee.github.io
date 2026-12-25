@@ -18,8 +18,9 @@
     const out = [];
     const endChars = ["\n", ".", "–", ":", "?", "!"];
     let curr = "";
+    doc = new DOMParser().parseFromString(doc, "text/html").body.textContent;
     doc = doc.replace(/\!\[\]\(.*\)/g, "");
-
+    doc = doc.replace(/\[.*\]\(.*\)/g, "");
 
     for (const line of doc.split("\n")) {
       const words = line.split(" ");

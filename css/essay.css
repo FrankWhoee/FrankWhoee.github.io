@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap');
 /* Shared by essays/*.html (the gracie hero itself lives in gracie.css). */
 
 @font-face {
@@ -5,8 +6,32 @@
     src: url("../fonts/ariata.otf");
 }
 
+
+
+.pixel-font {
+  font-family: "Pixelify Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+#dialog {
+    padding: 0 3rem;
+    font-size: 1.5rem;
+    min-height: 10rem;
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    background-color: black;
+    outline: white 2px solid;
+}
+
+/* Every line sits in the same cell; the hidden ones only set the box's size. */
+#dialog > span { grid-area: 1 / 1; }
+#dialog .dialog-sizer { visibility: hidden; }
+
 .ariata {
-  font-family: Ariata;  
+  font-family: Ariata;
 }
 
 h1.ariata,
@@ -146,9 +171,32 @@ body {
     height: auto;
 }
 
+/* Spotify player at the top of an essay. The gap below it matches the
+   essay-body's top padding, so it sits evenly between the hero and the text.
+   min-height holds its space while the player loads. */
+.essay-embed {
+    width: min(50%, 26rem);
+    min-height: 80px;
+    margin: 0 auto 4rem;
+}
+
+.essay-embed iframe {
+    display: block;
+}
+
+.essay-embed:not([hidden]) + #content > :first-child {
+    margin-top: 0;
+}
+
 @media (max-width: 768px) {
-    .essay-body {
+  #dialog { padding: 1rem 1.25rem; }
+    .essay-body.container {
         padding: 2rem 1.25rem 3rem;
+    }
+
+    .essay-embed {
+        width: 100%;
+        margin-bottom: 2rem;
     }
 
     .essay-body p {
